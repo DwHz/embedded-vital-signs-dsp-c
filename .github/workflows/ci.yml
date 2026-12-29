@@ -1,0 +1,41 @@
+name: Bare-Metal C99 CI & Parity Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python verification dependencies
+        run: pip install numpy scipy matplotlib
+
+      - name: Compile Bare-Metal C99 Engine (Zero -lm, Strict -Werror -pedantic)
+        run: |
+          mkdir -p build outputs
+          gcc -O2 -Wall -Wextra -Werror -pedantic -std=c99 \
+              c_core/vital_dsp.c c_core/vital_fixed.c c_core/main_bench.c \
+              -o build/vital_bench
+          gcc -O2 -Wall -Wextra -Werror -std=c99 -Ic_core \
+              c_core/vital_dsp.c c_core/vital_fixed.c tests/test_vital_dsp.c -lm \
+              -o build/test_vital_dsp
+
+      - name: Run C99 Unit Test Suite (Math, Kasa, FFT, Q15, 4-RX MRC)
+        run: ./build/test_vital_dsp
+
+      - name: Generate Synthetic 4-RX + Harmonic-Crossing Datasets & Run Parity Checks
+        run: |
+          python python_ref/generate_synthetic_iq.py
+          ./build/vital_bench data/synthetic_4ch_iq_motion.csv outputs/c_trace_v2.csv 4
+          ./build/vital_bench data/harmonic_crossing_stress.csv outputs/c_trace_stress.csv 4
+          python python_ref/verify_and_plot.py
