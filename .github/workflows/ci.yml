@@ -23,10 +23,10 @@ jobs:
       - name: Compile Bare-Metal C99 Engine (Zero -lm, Strict -Werror -pedantic)
         run: |
           mkdir -p build outputs
-          gcc -O2 -Wall -Wextra -Werror -pedantic -std=c99 \
+          gcc -O2 -Wall -Wextra -Werror -pedantic -std=c99 -Ic_core \
               c_core/vital_dsp.c c_core/vital_fixed.c c_core/main_bench.c \
               -o build/vital_bench
-          gcc -O2 -Wall -Wextra -Werror -std=c99 -Ic_core \
+          gcc -O2 -Wall -Wextra -Werror -pedantic -std=c99 -Ic_core \
               c_core/vital_dsp.c c_core/vital_fixed.c tests/test_vital_dsp.c -lm \
               -o build/test_vital_dsp
 

@@ -1,7 +1,7 @@
 # Embedded 4-RX Radar Vital-Signs DSP Engine v2.0 (`embedded-vital-signs-dsp-c`)
 
 [![CI](https://github.com/DwHz/embedded-vital-signs-dsp-c/actions/workflows/ci.yml/badge.svg)](https://github.com/DwHz/embedded-vital-signs-dsp-c/actions/workflows/ci.yml)
-[![C99](https://img.shields.io/badge/Standard-ANSI%20C99%20%28-Werror%20-pedantic%29-00599C?style=flat-square&logo=c)](c_core/vital_dsp.c)
+[![C99](https://img.shields.io/badge/Standard-ANSI%20C99-00599C?style=flat-square&logo=c)](c_core/vital_dsp.c)
 [![Zero libm](https://img.shields.io/badge/Runtime-Zero%20libm%20%7C%20Zero%20malloc-00E676?style=flat-square)](c_core/vital_dsp.h)
 [![Fixed-Point](https://img.shields.io/badge/Fixed--Point-Zero--FPU%20Q15%2FQ31-B388FF?style=flat-square)](c_core/vital_fixed.c)
 [![RAM](https://img.shields.io/badge/4--RX%20Static%20RAM-39.16%20KB-00E5FF?style=flat-square)](c_core/main_bench.c)

@@ -13,17 +13,28 @@
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 static int g_pass = 0;
 static int g_fail = 0;
 
-#define CHECK(cond, msg, ...) do { \
+#define CHECK_MSG(cond, msg) do { \
     if (cond) { \
         g_pass++; \
-        printf("  [PASS] " msg "\n", ##__VA_ARGS__); \
+        printf("  [PASS] %s\n", (msg)); \
     } else { \
         g_fail++; \
-        printf("  [FAIL] " msg "\n", ##__VA_ARGS__); \
+        printf("  [FAIL] %s\n", (msg)); \
+    } \
+} while (0)
+
+#define CHECK(cond, fmt, ...) do { \
+    if (cond) { \
+        g_pass++; \
+        printf("  [PASS] " fmt "\n", __VA_ARGS__); \
+    } else { \
+        g_fail++; \
+        printf("  [FAIL] " fmt "\n", __VA_ARGS__); \
     } \
 } while (0)
 
@@ -104,8 +115,8 @@ static void test_fft_parseval(void) {
 
 static void test_fixed_q15_kernel(void) {
     printf("\n[4/5] Zero-FPU Q15/Q31 Saturating Math & Q15 FFT:\n");
-    CHECK(vs_sat16(50000) == 32767 && vs_sat16(-50000) == -32768, "Q15 saturation bounds verified");
-    CHECK(vs_isqrt64(100000000ULL) == 10000u, "64-bit integer sqrt exact");
+    CHECK_MSG(vs_sat16(50000) == 32767 && vs_sat16(-50000) == -32768, "Q15 saturation bounds verified");
+    CHECK_MSG(vs_isqrt64(100000000ULL) == 10000u, "64-bit integer sqrt exact");
 
     q15_t re[VITAL_WIN_SIZE], im[VITAL_WIN_SIZE];
     const int target_bin = 13;
@@ -134,6 +145,7 @@ static void test_multich_mrc_gain(void) {
     /* Deterministic LCG noise across 4 channels (Ch0 noisier, coherent 75 BPM HR) */
     uint32_t seed = 1234567u;
     VitalFrameResult res;
+    memset(&res, 0, sizeof(res));
     int got_frame = 0;
     const float ch_noise[4] = { 0.42f, 0.22f, 0.30f, 0.22f };
     for (int n = 0; n < VITAL_WIN_SIZE; n++) {
@@ -152,7 +164,7 @@ static void test_multich_mrc_gain(void) {
         }
         if (vital_dsp_push_multich(&st, iv, qv, &res)) got_frame = 1;
     }
-    CHECK(got_frame == 1, "4-RX streaming window processed cleanly");
+    CHECK_MSG(got_frame == 1, "4-RX streaming window processed cleanly");
     CHECK(fabsf(res.hr_raw_bpm - 75.0f) < 1.5f, "4-RX MRC HR = %.2f BPM (true 75.0 BPM)", res.hr_raw_bpm);
     CHECK(res.mrc_gain_db > 2.0f, "4-RX MRC SNR gain = %+.2f dB (> +2.0 dB over Ch0)", res.mrc_gain_db);
 }

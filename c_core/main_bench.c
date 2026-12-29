@@ -1,6 +1,7 @@
 #include "vital_dsp.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #ifdef _WIN32
 #include <windows.h>
@@ -78,6 +79,7 @@ int main(int argc, char **argv) {
         }
 
         VitalFrameResult res;
+        memset(&res, 0, sizeof(res));
         double t0 = now_us();
         int ready = vital_dsp_push_multich(&g_state, iv, qv, &res);
         double t1 = now_us();
