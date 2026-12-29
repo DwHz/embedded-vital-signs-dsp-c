@@ -544,10 +544,10 @@ static float run_fixed_q15_hr_branch(const float *dphase_in, int n,
         in_q31[k] = (q31_t)(dphase_in[k] * scale * 2147483647.0f);
     }
 
-    q31_t hr_sos_q29[2][6];
+    q31_t hr_sos_q29[12];
     for (int s = 0; s < 2; s++) {
         for (int c = 0; c < 6; c++) {
-            hr_sos_q29[s][c] = vs_float_to_q29(HR_SOS[s][c]);
+            hr_sos_q29[s * 6 + c] = vs_float_to_q29(HR_SOS[s][c]);
         }
     }
     vs_sos_q31_zero_phase(in_q31, bp_q31, n, hr_sos_q29);

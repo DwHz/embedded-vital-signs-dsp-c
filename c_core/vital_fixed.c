@@ -60,9 +60,9 @@ static q31_t biquad_q31_step(VitalBiquadQ31 *bq, q31_t x) {
 }
 
 void vs_sos_q31_zero_phase(const q31_t *in, q31_t *out, int n,
-                           const q31_t sos_q29[2][6]) {
-    VitalBiquadQ31 s0 = { sos_q29[0][0], sos_q29[0][1], sos_q29[0][2], sos_q29[0][4], sos_q29[0][5], 0, 0 };
-    VitalBiquadQ31 s1 = { sos_q29[1][0], sos_q29[1][1], sos_q29[1][2], sos_q29[1][4], sos_q29[1][5], 0, 0 };
+                           const q31_t *sos_q29) {
+    VitalBiquadQ31 s0 = { sos_q29[0], sos_q29[1], sos_q29[2], sos_q29[4], sos_q29[5], 0, 0 };
+    VitalBiquadQ31 s1 = { sos_q29[6], sos_q29[7], sos_q29[8], sos_q29[10], sos_q29[11], 0, 0 };
 
     for (int k = 0; k < n; k++) {
         q31_t v = biquad_q31_step(&s0, in[k]);

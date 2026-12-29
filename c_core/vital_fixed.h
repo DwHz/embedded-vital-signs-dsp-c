@@ -41,9 +41,9 @@ q15_t vs_float_to_q15(float x);
 float vs_q15_to_float(q15_t x);
 q31_t vs_float_to_q29(float x);
 
-/* Saturating Q31 (Q2.29 coeff) cascaded 2nd-order SOS filter (zero-phase fwd+bwd) */
+/* Saturating Q31 (Q2.29 coeff, flat 2x6 = 12 elements) cascaded 2nd-order SOS filter */
 void vs_sos_q31_zero_phase(const q31_t *in, q31_t *out, int n,
-                           const q31_t sos_q29[2][6]);
+                           const q31_t *sos_q29);
 
 /*
  * In-place Radix-2 Fixed-Point Q15 FFT with per-stage 1/2 scaling (block floating-point
